@@ -1,0 +1,245 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator account lookup document keyed by user UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "VetProfile": {
+      "title": "VetProfile",
+      "description": "Approved veterinarian account allowed to access the Zenvora Vet Doctor Panel.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "licenseNumber": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "specialty": { "type": "string", "maxLength": 120 },
+        "languages": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "licenseNumber", "specialty", "languages", "status", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered customer account, subscription tier, login tracking, and account lifecycle status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "userType": { "type": "string", "enum": ["pet_owner", "farmer", "both"] },
+        "status": { "type": "string", "enum": ["active", "deleted"] },
+        "planId": { "type": "string", "enum": ["free", "basic", "standard", "family", "farm"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "currency": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "trialing", "active", "cancelled"] },
+        "trialEndsAt": { "type": "string", "maxLength": 40 },
+        "loginCount": { "type": "integer" },
+        "deletedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "userType", "status", "planId", "billingCycle", "currency", "subscriptionStatus", "loginCount", "createdAt", "lastLoginAt", "updatedAt"]
+    },
+    "AnimalProfile": {
+      "title": "AnimalProfile",
+      "description": "Individual pet or farm animal health profile belonging to a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "species": { "type": "string", "enum": ["dog", "cat", "cow", "buffalo", "goat", "sheep", "bird", "other"] },
+        "breed": { "type": "string", "maxLength": 80 },
+        "ageLabel": { "type": "string", "maxLength": 40 },
+        "weightKg": { "type": "number" },
+        "milkYieldLiters": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "species", "breed", "ageLabel", "weightKg", "milkYieldLiters", "notes", "createdAt", "updatedAt"]
+    },
+    "HealthLog": {
+      "title": "HealthLog",
+      "description": "Vaccination reminder, deworming entry, medication dose, checkup, breeding event, milk log, or general health log.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "animalId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "animalName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "logType": { "type": "string", "enum": ["vaccine", "deworming", "medication", "checkup", "health_log", "breeding", "milk_log"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "givenBy": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "animalId", "animalName", "logType", "title", "dueDate", "status", "givenBy", "notes", "createdAt", "updatedAt"]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Veterinary consultation request with optional photo flag, vet reply, digital prescription, and rating.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "animalName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "species": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "channel": { "type": "string", "enum": ["chat", "call", "video", "farm_visit"] },
+        "planId": { "type": "string", "enum": ["free", "basic", "standard", "family", "farm"] },
+        "urgency": { "type": "string", "enum": ["routine", "urgent", "emergency"] },
+        "language": { "type": "string", "enum": ["en", "ur", "ar", "es", "fr", "hi"] },
+        "symptoms": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "vetReply": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "replied", "closed"] },
+        "preferredDate": { "type": "string", "maxLength": 40 },
+        "hasPhoto": { "type": "boolean" },
+        "vetName": { "type": "string", "maxLength": 120 },
+        "vetLicense": { "type": "string", "maxLength": 60 },
+        "rxMedicine": { "type": "string", "maxLength": 200 },
+        "rxDosage": { "type": "string", "maxLength": 120 },
+        "rxFrequency": { "type": "string", "maxLength": 120 },
+        "rxDurationDays": { "type": "string", "maxLength": 40 },
+        "rxInstructions": { "type": "string", "maxLength": 1000 },
+        "rating": { "type": "integer" },
+        "ratingComment": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "animalName", "species", "channel", "planId", "urgency", "language", "symptoms", "vetReply", "status", "preferredDate", "hasPhoto", "vetName", "vetLicense", "rxMedicine", "rxDosage", "rxFrequency", "rxDurationDays", "rxInstructions", "rating", "ratingComment", "createdAt", "updatedAt"]
+    },
+    "ConsultationAttachment": {
+      "title": "ConsultationAttachment",
+      "description": "Compressed animal symptom image attached to a consultation request.",
+      "type": "object",
+      "properties": {
+        "consultId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mimeType": { "type": "string", "maxLength": 40 },
+        "imageDataUrl": { "type": "string", "maxLength": 140000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["consultId", "ownerId", "mimeType", "imageDataUrl", "createdAt"]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Public contact form or farm visit inquiry readable only by administrators.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["pet_owner", "farmer", "vet", "other"] },
+        "message": { "type": "string", "minLength": 3, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["new", "replied", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "phone", "role", "message", "status", "createdAt"]
+    },
+    "DeletedAccountRecord": {
+      "title": "DeletedAccountRecord",
+      "description": "Audit log entry recorded when a member deletes their Zenvora account.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "previousPlan": { "type": "string", "enum": ["free", "basic", "standard", "family", "farm"] },
+        "reason": { "type": "string", "maxLength": 300 },
+        "deletedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "previousPlan", "reason", "deletedAt"]
+    },
+    "SubscriptionEvent": {
+      "title": "SubscriptionEvent",
+      "description": "Subscription trial activation, plan switch, or cancellation record.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "memberName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "planId": { "type": "string", "enum": ["basic", "standard", "family", "farm"] },
+        "billingCycle": { "type": "string", "enum": ["monthly", "yearly"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "minLength": 2, "maxLength": 10 },
+        "eventType": { "type": "string", "enum": ["trial_started", "plan_changed", "cancelled"] },
+        "paymentMethodLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "memberName", "planId", "billingCycle", "amount", "currency", "eventType", "paymentMethodLabel", "createdAt"]
+    },
+    "PaymentSettings": {
+      "title": "PaymentSettings",
+      "description": "Publicly readable Whop checkout links managed exclusively by administrators.",
+      "type": "object",
+      "properties": {
+        "whopBasicUrl": { "type": "string", "maxLength": 500 },
+        "whopStandardUrl": { "type": "string", "maxLength": 500 },
+        "whopFamilyUrl": { "type": "string", "maxLength": 500 },
+        "whopFarmUrl": { "type": "string", "maxLength": 500 },
+        "whopStoreUrl": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["whopBasicUrl", "whopStandardUrl", "whopFamilyUrl", "whopFarmUrl", "whopStoreUrl", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role records managed strictly by authorized administrators."
+    },
+    "/vets/{vetUid}": {
+      "schema": { "$ref": "#/entities/VetProfile" },
+      "description": "Approved veterinarian accounts permitted to triage consultations and issue digital prescriptions."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Member profiles containing account metadata, subscription state, login counter, and PII."
+    },
+    "/users/{userId}/animals/{animalId}": {
+      "schema": { "$ref": "#/entities/AnimalProfile" },
+      "description": "User-owned pet and farm animal profiles."
+    },
+    "/users/{userId}/healthLogs/{logId}": {
+      "schema": { "$ref": "#/entities/HealthLog" },
+      "description": "Vaccination reminders, medications, breeding records, milk logs, and health log entries owned by the user."
+    },
+    "/consultations/{consultId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Member veterinary consultation requests, vet replies, digital prescriptions, and member ratings."
+    },
+    "/consultations/{consultId}/attachments/{attId}": {
+      "schema": { "$ref": "#/entities/ConsultationAttachment" },
+      "description": "Private compressed animal photo attachments readable strictly by owner, active vets, or admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Public contact form submissions readable only by admins."
+    },
+    "/deletedAccounts/{recordId}": {
+      "schema": { "$ref": "#/entities/DeletedAccountRecord" },
+      "description": "Account deletion audit events for admin monitoring."
+    },
+    "/subscriptionEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/SubscriptionEvent" },
+      "description": "Subscription lifecycle events for member history and admin reporting."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/PaymentSettings" },
+      "description": "Admin-managed public checkout configuration such as Whop product links."
+    }
+  }
+}

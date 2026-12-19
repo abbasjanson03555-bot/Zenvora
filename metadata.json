@@ -1,0 +1,6 @@
+{
+  "name": "Zenvora",
+  "description": "Expert veterinary care for pets and farm animals by chat, call, and video — with health records, smart reminders, Urdu & English support, member portal, and admin console.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

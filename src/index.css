@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", "Noto Naskh Arabic", sans-serif;
+  --font-sans: "DM Sans", "Noto Naskh Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sage: #808b6c;
+  --color-sage-deep: #646f53;
+  --color-sage-tint: #dfe5cf;
+  --color-moss: #6f8c30;
+  --color-moss-dark: #5a7325;
+  --color-cream: #f4f3ec;
+  --color-linen: #eceae1;
+  --color-ink: #22251d;
+  --color-muted: #585d4f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  [dir="rtl"] {
+    font-family: "Noto Naskh Arabic", "DM Sans", sans-serif;
+  }
+
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] .font-display {
+    font-family: "Noto Naskh Arabic", "Outfit", sans-serif;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #6f8c30;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .zenvora-printable,
+  .zenvora-printable * {
+    visibility: visible;
+  }
+  .zenvora-printable {
+    position: fixed;
+    inset: 0;
+    background: #ffffff !important;
+    padding: 24px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
